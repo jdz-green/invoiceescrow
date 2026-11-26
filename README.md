@@ -1,3 +1,5 @@
+![test](https://github.com/jdz-green/invoiceescrow/actions/workflows/test.yml/badge.svg)
+
 # Invoice Escrow on Gno
 
 A GNOT invoice book: a merchant opens an invoice for a fixed amount, a payer settles it in one exact
