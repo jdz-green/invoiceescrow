@@ -70,3 +70,14 @@ $ gnokey maketx addpkg agent \
 
 The fee has to be denominated in `ugnot`: a `gnot` fee is compared against a zero `gnot` balance and
 fails as "insufficient funds" even when the account holds 100 GNOT. The package needs roughly 20M gas.
+
+## Verified on chain (onyx-1)
+
+| action | height |
+|---|---|
+| `addpkg` invoiceescrow | 1512752 |
+| `Open` "Logo design" (5 GNOT) | 1512792 |
+| `Open` "December retainer" (12 GNOT) | 1512793 |
+| `Pay` invoice 1 with 5 GNOT | 1512794 |
+
+The render above is the live state; `vm/qrender` on `https://rpc.onyx.testnets.gno.land` returns the same text.
