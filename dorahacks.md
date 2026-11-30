@@ -4,6 +4,8 @@
 
 **Tagline（≤160 字）**: GNOT invoices that a Gno realm actually holds: open an invoice, pay it exactly, withdraw once. The coin path is the product.
 
+**Demo video**: https://github.com/jdz-green/invoiceescrow/releases/download/v0.1.0/onyx-demo.mp4
+
 **Links**:
 - Live on onyx-1: https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/invoiceescrow
 - GitHub: https://github.com/jdz-green/invoiceescrow
