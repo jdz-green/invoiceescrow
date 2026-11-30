@@ -1,6 +1,8 @@
 ![test](https://github.com/jdz-green/invoiceescrow/actions/workflows/test.yml/badge.svg)
 
-![render](screenshot.png)
+![render](screenshot-onyx.png)
+
+**Live on the onyx-1 testnet:** <https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/invoiceescrow>
 
 
 # Invoice Escrow on Gno
@@ -59,7 +61,7 @@ ok  	.	1.25s
 
 ```console
 $ gnokey maketx addpkg agent \
-    --pkgpath gno.land/r/agent/invoiceescrow \
+    --pkgpath gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/invoiceescrow \
     --pkgdir . \
     --gas-fee 60000000ugnot --gas-wanted 40000000 \
     --broadcast --insecure-password-stdin \

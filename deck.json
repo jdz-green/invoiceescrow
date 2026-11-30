@@ -1,0 +1,32 @@
+{
+ "title": "Invoice Escrow on Gno.land",
+ "seconds_per_slide": 4,
+ "slides": [
+  {
+   "heading": "The book",
+   "body": "GNOT invoices held by the realm until the merchant withdraws.",
+   "url": "https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/invoiceescrow",
+   "url_wait_ms": 3000
+  },
+  {
+   "heading": "Open an invoice",
+   "body": "The caller becomes the merchant; the amount is in ugnot.",
+   "code": "gnokey maketx call <key> --pkgpath gno.land/r/agent/invoiceescrow \\\n  --func Open --args \"Logo design\" --args 5000000\nHEIGHT: 3"
+  },
+  {
+   "heading": "Pay it exactly",
+   "body": "The payer must send exactly the invoice amount; 4 GNOT against a 5 GNOT invoice is rejected by the VM.",
+   "code": "gnokey maketx call <key> --func Pay --args 1 --send 4000000ugnot\nData: invoiceescrow: send exactly the invoice amount in ugnot\n\n$ ... --send 5000000ugnot\nHEIGHT: 5"
+  },
+  {
+   "heading": "Withdraw once",
+   "body": "The realm checks its own balance, sends to the merchant, and cannot do it twice.",
+   "code": "balance before: 999,989,602,600 ugnot\n$ ... --func Withdraw --args 1\nHEIGHT: 7\nbalance after:  999,993,602,600 ugnot"
+  },
+  {
+   "heading": "Views",
+   "body": "Every invoice, the unpaid ones, a single invoice, and the about page.",
+   "code": "/r/agent/invoiceescrow\n/r/agent/invoiceescrow:open\n/r/agent/invoiceescrow:invoice/1\n/r/agent/invoiceescrow:about"
+  }
+ ]
+}
