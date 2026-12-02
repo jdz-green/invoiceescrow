@@ -59,6 +59,19 @@ $ GNOROOT=/path/to/gno gno test . -v
 ok  	.	1.25s
 ```
 
+## Architecture
+
+- **State:** `Invoice` records plus a counter. Each invoice carries merchant, payer, amount, paid, dueAt and
+  flags for cancelled/settled.
+- **Invariants:** payments never exceed the amount; a settled invoice rejects further payments; only the
+  merchant withdraws; a withdrawal moves exactly what is recorded as paid, so the realm's balance can never
+  drift below the sum of `paid` fields; cancellation is only possible after the due date and never refunds
+  (the merchant keeps whatever was collected).
+- **Money path:** `banker.NewBanker(banker.BankerTypeRealmSend, cur)`; incoming `Pay` uses
+  `unsafe.OriginSend()`, so a caller cannot fake a payment by sending coins from another realm.
+- **Why the realm holds the funds:** the alternative (a proxy contract) adds an owner key and an upgrade
+  surface. Here the realm is the only holder, and the tests drive both the happy and the negative paths.
+
 ## Deploy
 
 ```console
