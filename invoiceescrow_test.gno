@@ -65,3 +65,52 @@ func TestRender(cur realm, t *testing.T) {
 	uassert.True(t, len(Render("open")) > 0)
 	uassert.True(t, len(Render("about")) > 0)
 }
+
+// Negative paths, using AbortsContains: cross-realm panics surface as aborts, which plain recover() does not catch.
+
+func TestOpenRejectsBadInput(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(merchant))
+	uassert.AbortsContains(t, cur, ErrEmptyTitle.Error(), func(cur realm) { Open(cur, "   ", 1_000_000) })
+	uassert.AbortsContains(t, cur, ErrBadAmount.Error(), func(cur realm) { Open(cur, "Zero", 0) })
+}
+
+func TestPayWrongAmountPanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(merchant))
+	id := Open(cross(cur), "Wrong amount", 5_000_000)
+
+	testing.SetRealm(testing.NewUserRealm(payer))
+	testing.SetOriginSend(chain.Coins{chain.NewCoin("ugnot", 1)})
+	uassert.AbortsContains(t, cur, ErrWrongAmount.Error(), func(cur realm) { Pay(cur, id) })
+}
+
+func TestPayTwicePanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(merchant))
+	id := Open(cross(cur), "Twice", 5_000_000)
+
+	testing.SetRealm(testing.NewUserRealm(payer))
+	testing.SetOriginSend(chain.Coins{chain.NewCoin("ugnot", 5_000_000)})
+	Pay(cross(cur), id)
+
+	testing.SetOriginSend(chain.Coins{chain.NewCoin("ugnot", 5_000_000)})
+	uassert.AbortsContains(t, cur, ErrAlreadyPaid.Error(), func(cur realm) { Pay(cur, id) })
+}
+
+func TestWithdrawByNonMerchantPanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(merchant))
+	id := Open(cross(cur), "Not yours", 5_000_000)
+
+	testing.SetRealm(testing.NewUserRealm(other))
+	uassert.AbortsContains(t, cur, ErrNotMerchant.Error(), func(cur realm) { Withdraw(cur, id) })
+}
+
+func TestCancelAfterPaidPanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(merchant))
+	id := Open(cross(cur), "Paid then cancel", 5_000_000)
+
+	testing.SetRealm(testing.NewUserRealm(payer))
+	testing.SetOriginSend(chain.Coins{chain.NewCoin("ugnot", 5_000_000)})
+	Pay(cross(cur), id)
+
+	testing.SetRealm(testing.NewUserRealm(merchant))
+	uassert.AbortsContains(t, cur, ErrAlreadyPaid.Error(), func(cur realm) { Cancel(cur, id) })
+}
